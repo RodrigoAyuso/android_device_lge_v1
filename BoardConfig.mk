@@ -16,7 +16,6 @@
 
 # inherit from the proprietary things
 include device/lge/msm7x27a-common/BoardConfigCommon.mk
-include vendor/lge/v1/BoardConfigVendor.mk
 
 # Kernel
 BOARD_KERNEL_CMDLINE := androidboot.hardware=v1 androidboot.selinux=permissive
@@ -59,8 +58,5 @@ TARGET_UNIFIED_DEVICE := true
 TARGET_OTA_ASSERT_DEVICE := E410,E411,E415,E420,v1
 
 # Set Device in init based on baseband
-TARGET_INIT_VENDOR_LIB := libinit_v1
-TARGET_LIBINIT_DEFINES_FILE := device/lge/v1/init/init_v1.cpp
 
 # Audio
-NEW_INPUT_AUDIO_HAL := true
