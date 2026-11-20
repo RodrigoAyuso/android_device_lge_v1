@@ -27,39 +27,9 @@
    IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
-#include <stdlib.h>
-#include <stdio.h>
-
-#include "vendor_init.h"
-#include "property_service.h"
-#include "log.h"
-#include "util.h"
+// Shared LG gen2 identity hook.
+#include "gen2_variant.h"
 
 void vendor_load_properties() {
-    char gversionbb[92];
-    char dversionbb[92];
-    FILE *fp;
-
-    fp = popen("/system/bin/printf $(/system/bin/strings /dev/block/mmcblk0p12 | /system/bin/egrep -e '-V10' -e '-V20')", "r");
-    fgets(gversionbb, sizeof(gversionbb), fp);
-    pclose(fp);
-    property_set("gsm.version.baseband", gversionbb);
-
-    fp = popen("/system/bin/printf $(/system/bin/getprop gsm.version.baseband | /system/bin/egrep -o -e 'E410' -e 'E411' -e 'E415' -e 'E420')", "r");
-    fgets(dversionbb, sizeof(dversionbb), fp);
-    pclose(fp);
-    property_set("ro.product.device", dversionbb);
-    property_set("ro.product.model", dversionbb);
-
-    if (strstr(dversionbb, "E415") || strstr(dversionbb, "E420")) {
-        property_set("persist.radio.multisim.config", "dsds");
-        property_set("persist.multisim.config", "dsds");
-        property_set("ro.multi.rild", "true");
-    };
-
-    if (strlen(gversionbb) == 0) {
-        property_set("gsm.version.baseband", "V10");
-        property_set("ro.product.device", "v1");
-        property_set("ro.product.model", "v1");
-    };
+    lge_gen2::Detector(lge_gen2::kV1).Load();
 }

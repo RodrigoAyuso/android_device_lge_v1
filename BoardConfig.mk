@@ -57,6 +57,7 @@ TARGET_RECOVERY_DENSITY := mdpi
 TARGET_UNIFIED_DEVICE := true
 TARGET_OTA_ASSERT_DEVICE := E410,E411,E415,E420,v1
 
-# Set Device in init based on baseband
+# Native model/firmware identity; keep the OTA codename stable.
+TARGET_INIT_VENDOR_LIB := libinit_v1
 
 # Audio
