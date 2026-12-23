@@ -64,3 +64,6 @@ TARGET_LIBINIT_DEFINES_FILE := device/lge/v1/init/init_v1.cpp
 
 # Audio
 NEW_INPUT_AUDIO_HAL := true
+
+WITH_DEXPREOPT := true
+WITH_DEXPREOPT_PIC := true
