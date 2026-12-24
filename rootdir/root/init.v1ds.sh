@@ -15,11 +15,7 @@
 # limitations under the License.
 
 # Start ril-daemon1 for dualsim
-if [ $(getprop persist.radio.multisim.config) -eq dsds ]
+if [ "$(getprop persist.radio.multisim.config)" = "dsds" ]
 then
 	start ril-daemon1
 fi
-
-# Set secondary things
-setprop ro.build.description "$(getprop ro.build.product)-$(getprop ro.build.type) $(getprop ro.build.version.release) $(getprop ro.build.id) $(getprop ro.build.version.incremental) $(getprop ro.build.tags)"
-setprop ro.build.fingerprint "$(getprop ro.product.manufacturer)/$(getprop ro.build.product)/$(getprop ro.build.product):$(getprop ro.build.version.release)/$(getprop ro.build.id):$(getprop ro.build.type)/$(getprop ro.build.tags)"
