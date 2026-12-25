@@ -19,7 +19,11 @@ include device/lge/msm7x27a-common/BoardConfigCommon.mk
 include vendor/lge/v1/BoardConfigVendor.mk
 
 # Kernel
-BOARD_KERNEL_CMDLINE := androidboot.hardware=v1 androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := androidboot.hardware=v1
+# SELinux is enforcing. To look for denials: V1_SELINUX=permissive mka bootimage
+ifeq ($(V1_SELINUX),permissive)
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+endif
 TARGET_KERNEL_CONFIG := lineage_v1_defconfig
 
 # Partitions
@@ -67,3 +71,6 @@ NEW_INPUT_AUDIO_HAL := true
 
 WITH_DEXPREOPT := true
 WITH_DEXPREOPT_PIC := true
+
+# SELinux
+BOARD_SEPOLICY_DIRS += device/lge/v1/sepolicy
