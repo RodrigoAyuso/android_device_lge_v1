@@ -46,18 +46,18 @@ on boot
     chown system system /sys/class/input/input3/rept_z
     chown system system /sys/class/input/input3/test
     chown system system /sys/class/input/input3/diag
-    chown system system /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/enable
-    chown system system /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/pilt
-    chown system system /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/piht
-    chown system system /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/run_calibration
-    chown system system /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/prox_cal_data
-    chown system system /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/pdata
-    chmod 0660 /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/enable
-    chmod 0660 /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/pilt
-    chmod 0660 /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/piht
-    chmod 0660 /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/run_calibration
-    chmod 0660 /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/prox_cal_data
-    chmod 0660 /sys/devices/platform/i2c-gpio.5/i2c-5/5-0039/pdata
+    chown system system /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/enable
+    chown system system /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/pilt
+    chown system system /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/piht
+    chown system system /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/run_calibration
+    chown system system /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/prox_cal_data
+    chown system system /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/pdata
+    chmod 0660 /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/enable
+    chmod 0660 /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/pilt
+    chmod 0660 /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/piht
+    chmod 0660 /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/run_calibration
+    chmod 0660 /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/prox_cal_data
+    chmod 0660 /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/pdata
 
 service ril-daemon1 /system/bin/rild -c 1
     class main
