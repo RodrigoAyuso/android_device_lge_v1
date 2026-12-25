@@ -1,0 +1,3 @@
+# The driver of the proximity sensor reads its calibration from /mpt when the sensors
+# HAL turns it on, and in its context.
+allow system_server lge_sensors_data_file:file r_file_perms;
