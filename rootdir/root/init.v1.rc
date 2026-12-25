@@ -59,6 +59,13 @@ on boot
     chmod 0660 /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/prox_cal_data
     chmod 0660 /sys/devices/platform/i2c-gpio.4/i2c-4/4-0039/pdata
 
+on post-fs-data
+    # The recovery leaves these files without a label, and system_server may not delete them
+    rm /cache/recovery/.version
+    rm /cache/recovery/intent
+    rm /cache/recovery/recovery.fstab
+    rm /cache/recovery/storage.fstab
+
 service ril-daemon1 /system/bin/rild -c 1
     class main
     socket rild2 stream 660 root radio
