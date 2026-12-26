@@ -19,7 +19,8 @@ include device/lge/msm7x27a-common/BoardConfigCommon.mk
 
 # Kernel
 BOARD_KERNEL_CMDLINE := androidboot.hardware=v1 androidboot.selinux=permissive
-TARGET_KERNEL_CONFIG := lineage_v1_defconfig
+# Minimal recovery kernel
+TARGET_KERNEL_CONFIG := twrp_v1_defconfig
 
 # Partitions
 BOARD_BOOTIMAGE_PARTITION_SIZE := 12582912
@@ -33,25 +34,8 @@ TARGET_RECOVERY_FSTAB := device/lge/v1/rootdir/root/fstab.v1
 # BT Include
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := device/lge/v1/bluetooth
 
-# Recovery
-DEVICE_RESOLUTION := 240x240
-RECOVERY_GRAPHICS_USE_LINELENGTH := true
-RECOVERY_FSTAB_VERSION := 2
-TARGET_RECOVERY_PIXEL_FORMAT := "RGB_565"
-TARGET_RECOVERY_QCOM_RTC_FIX := true
-BOARD_USES_MMCUTILS := true
-BOARD_HAS_NO_MISC_PARTITION := true
-BOARD_HAS_NO_SELECT_BUTTON := true
-TARGET_RECOVERY_DENSITY := mdpi
-
-# TWRP
-#RECOVERY_VARIANT := omni
-#TW_EXTERNAL_STORAGE_PATH := "/external sd"
-#TW_EXTERNAL_STORAGE_MOUNT_POINT := "external_sd"
-#TW_DEFAULT_EXTERNAL_STORAGE := true
-#TW_FLASH_FROM_STORAGE := true
-#TW_NO_CPU_TEMP := true
-#TW_BRIGHTNESS_PATH := /sys/class/leds/lcd-backlight/brightness
+# TWRP: theme, storage and image size settings
+include device/lge/msm7x27a-common/recovery/twrp.mk
 
 # Unified Device
 TARGET_UNIFIED_DEVICE := true

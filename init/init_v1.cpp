@@ -26,10 +26,15 @@
    OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
    IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
-
 // Shared LG gen2 identity hook.
 #include "gen2_variant.h"
 
-void vendor_load_properties() {
-    lge_gen2::Detector(lge_gen2::kV1).Load();
-}
+namespace android {
+  namespace init {
+
+    void vendor_load_properties() {
+      lge_gen2::Detector(lge_gen2::kV1).Load();
+    }
+
+  }  // namespace init
+}  // namespace android
